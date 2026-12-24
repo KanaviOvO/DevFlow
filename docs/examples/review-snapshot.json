@@ -1,0 +1,11 @@
+{
+  "format": "devflow.git-stat/v1",
+  "base": "9999999999999999999999999999999999999999",
+  "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "excluded": 0,
+  "files": [
+    { "path": "migrations/008_reviews.sql", "status": "A", "added": 65, "deleted": 0 },
+    { "path": "service/workflow.py", "status": "M", "added": 21, "deleted": 9 },
+    { "path": "web/src/导入.tsx", "status": "M", "added": 13, "deleted": 7 }
+  ]
+}
