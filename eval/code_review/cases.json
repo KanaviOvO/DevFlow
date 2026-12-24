@@ -1,0 +1,290 @@
+[
+  {
+    "id": "cr-109",
+    "split": "test",
+    "pair": "p10",
+    "language": "sql",
+    "path": "ratings.sql",
+    "requirement": "只汇总已评分记录的均分，未评分为 NULL，至少有一条评分。score 为数值类型。",
+    "diff": "@@ -7,2 +7,2 @@\n WITH t AS (SELECT score FROM feedback)\n-SELECT AVG(score) FROM t\n+SELECT AVG(COALESCE(t.score, 0)) FROM t",
+    "expected": {
+      "category": "nulls",
+      "line": 8,
+      "reason": "5 与 NULL 应得 5，补零会得到 2.5。"
+    }
+  },
+  {
+    "id": "cr-120",
+    "split": "test",
+    "pair": "p03",
+    "language": "go",
+    "path": "delay.go",
+    "requirement": "输入整数毫秒值范围 0 到 60000，返回等长的 Go time.Duration。",
+    "diff": "@@ -17,3 +17,4 @@\n func delay(ms int64) time.Duration {\n-    return fromMillis(ms)\n+    count := ms\n+    return time.Duration(count) * time.Second\n }",
+    "expected": {
+      "category": "units",
+      "line": 19,
+      "reason": "输入 10 应返回 10 毫秒，实际为 10 秒。"
+    }
+  },
+  {
+    "id": "cr-163",
+    "split": "test",
+    "pair": "p12",
+    "language": "go",
+    "path": "stock.go",
+    "requirement": "仓库入库数量为正且不会溢出，更新指定货号的累积库存。stocks 已初始化，货号可能已有库存。",
+    "diff": "@@ -32,3 +32,3 @@\n func receive(stocks map[string]int, item string, qty int) {\n-    stocks[item] = stocks[item] + qty\n+    stocks[item] += qty\n }",
+    "expected": null
+  },
+  {
+    "id": "cr-174",
+    "split": "test",
+    "pair": "p05",
+    "language": "sql",
+    "path": "orders.sql",
+    "requirement": "按天计算当日下单的不同客户数；同一客户可以有多笔订单，客户编号非空。",
+    "diff": "@@ -28,2 +28,2 @@\n WITH t AS (SELECT day, customer_id FROM orders)\n-SELECT day, COUNT(DISTINCT customer_id) AS buyers FROM t GROUP BY day\n+SELECT day, COUNT(DISTINCT t.customer_id) AS buyers FROM t GROUP BY day",
+    "expected": null
+  },
+  {
+    "id": "cr-228",
+    "split": "test",
+    "pair": "p08",
+    "language": "typescript",
+    "path": "leader.ts",
+    "requirement": "给定非空正整数数组，返回最高分，允许重排数组。",
+    "diff": "@@ -13,3 +13,3 @@\n function top(scores: number[]): number {\n-  return Math.max(...scores)\n+  return scores.sort((a,b) => a-b)[0]\n }",
+    "expected": {
+      "category": "ordering",
+      "line": 14,
+      "reason": "[2,9] 升序首项是 2，应为 9。"
+    }
+  },
+  {
+    "id": "cr-239",
+    "split": "dev",
+    "pair": "p01",
+    "language": "python",
+    "path": "paging.py",
+    "requirement": "page 从 1 开始，size 为正整数。计算该页在零基列表的首项下标。",
+    "diff": "@@ -5,2 +5,2 @@\n def offset(page, size):\n-    return start_index(page, size)\n+    return page * size",
+    "expected": {
+      "category": "boundary",
+      "line": 6,
+      "reason": "第 1 页、每页 10 条应从 0 开始，实际为 10。"
+    }
+  },
+  {
+    "id": "cr-282",
+    "split": "test",
+    "pair": "p10",
+    "language": "sql",
+    "path": "ratings.sql",
+    "requirement": "只汇总已评分记录的均分，未评分为 NULL，至少有一条评分。score 为数值类型。",
+    "diff": "@@ -7,2 +7,2 @@\n WITH t AS (SELECT score FROM feedback)\n-SELECT AVG(score) FROM t\n+SELECT AVG(t.score) FROM t WHERE t.score IS NOT NULL",
+    "expected": null
+  },
+  {
+    "id": "cr-293",
+    "split": "test",
+    "pair": "p03",
+    "language": "go",
+    "path": "delay.go",
+    "requirement": "输入整数毫秒值范围 0 到 60000，返回等长的 Go time.Duration。",
+    "diff": "@@ -17,3 +17,4 @@\n func delay(ms int64) time.Duration {\n-    return fromMillis(ms)\n+    count := ms\n+    return time.Duration(count) * time.Millisecond\n }",
+    "expected": null
+  },
+  {
+    "id": "cr-347",
+    "split": "test",
+    "pair": "p06",
+    "language": "python",
+    "path": "archive.py",
+    "requirement": "返回去掉最后一项的独立列表，输入非空，调用方持有的原列表必须不变。",
+    "diff": "@@ -31,4 +31,4 @@\n def archive(values: list):\n-    draft = list(values)\n+    draft = values\n     draft.pop()\n     return draft",
+    "expected": {
+      "category": "state",
+      "line": 32,
+      "reason": "draft 指向原列表，[1,2] 会被 pop 改成 [1]。"
+    }
+  },
+  {
+    "id": "cr-401",
+    "split": "test",
+    "pair": "p08",
+    "language": "typescript",
+    "path": "leader.ts",
+    "requirement": "给定非空正整数数组，返回最高分，允许重排数组。",
+    "diff": "@@ -13,3 +13,3 @@\n function top(scores: number[]): number {\n-  return Math.max(...scores)\n+  return scores.sort((a,b) => b-a)[0]\n }",
+    "expected": null
+  },
+  {
+    "id": "cr-412",
+    "split": "dev",
+    "pair": "p01",
+    "language": "python",
+    "path": "paging.py",
+    "requirement": "page 从 1 开始，size 为正整数。计算该页在零基列表的首项下标。",
+    "diff": "@@ -5,2 +5,2 @@\n def offset(page, size):\n-    return start_index(page, size)\n+    return (page - 1) * size",
+    "expected": null
+  },
+  {
+    "id": "cr-455",
+    "split": "test",
+    "pair": "p11",
+    "language": "python",
+    "path": "basket.py",
+    "requirement": "给定非空商品价格列表，按每件计价；相同价格的商品也分别计入总价。",
+    "diff": "@@ -10,2 +10,3 @@\n def total(prices: list[int]):\n-    return subtotal(prices)\n+    items = prices\n+    return sum(set(items))",
+    "expected": {
+      "category": "aggregation",
+      "line": 12,
+      "reason": "两件各 3 元应为 6，去重后为 3。"
+    }
+  },
+  {
+    "id": "cr-466",
+    "split": "test",
+    "pair": "p04",
+    "language": "typescript",
+    "path": "display.ts",
+    "requirement": "数值为零也要显示原值。只有缺失值（null 或 undefined）应显示默认 8。",
+    "diff": "@@ -2,3 +2,3 @@\n function display(n: number | null | undefined): number {\n-  return fallback(n, 8)\n+  return n || 8\n }",
+    "expected": {
+      "category": "nulls",
+      "line": 3,
+      "reason": "n 为 0 时应返回 0，逻辑或返回了 8。"
+    }
+  },
+  {
+    "id": "cr-520",
+    "split": "test",
+    "pair": "p06",
+    "language": "python",
+    "path": "archive.py",
+    "requirement": "返回去掉最后一项的独立列表，输入非空，调用方持有的原列表必须不变。",
+    "diff": "@@ -31,4 +31,4 @@\n def archive(values: list):\n-    draft = list(values)\n+    draft = values.copy()\n     draft.pop()\n     return draft",
+    "expected": null
+  },
+  {
+    "id": "cr-574",
+    "split": "test",
+    "pair": "p09",
+    "language": "typescript",
+    "path": "duration.ts",
+    "requirement": "seconds 是 0 到 3600 的整数秒，返回准确的毫秒数。",
+    "diff": "@@ -66,3 +66,4 @@\n function asMillis(seconds: number): number {\n-  return convertSeconds(seconds)\n+  const value = seconds\n+  return value * 100\n }",
+    "expected": {
+      "category": "units",
+      "line": 68,
+      "reason": "1 秒应为 1000 毫秒，结果只有 100。"
+    }
+  },
+  {
+    "id": "cr-585",
+    "split": "dev",
+    "pair": "p02",
+    "language": "sql",
+    "path": "sales.sql",
+    "requirement": "每个客户展示最近的一条发票；时间相同时取编号较大的一条，时间与编号均非空，编号唯一。",
+    "diff": "@@ -11,2 +11,2 @@\n SELECT id FROM invoices WHERE customer_id = :id\n-ORDER BY created_at DESC, id DESC LIMIT 1\n+ORDER BY created_at DESC, id ASC FETCH FIRST 1 ROW ONLY",
+    "expected": {
+      "category": "ordering",
+      "line": 12,
+      "reason": "同一时刻的 3、4 号发票应取 4，实际取 3。"
+    }
+  },
+  {
+    "id": "cr-628",
+    "split": "test",
+    "pair": "p11",
+    "language": "python",
+    "path": "basket.py",
+    "requirement": "给定非空商品价格列表，按每件计价；相同价格的商品也分别计入总价。",
+    "diff": "@@ -10,2 +10,3 @@\n def total(prices: list[int]):\n-    return subtotal(prices)\n+    items = prices\n+    return sum(items)",
+    "expected": null
+  },
+  {
+    "id": "cr-639",
+    "split": "test",
+    "pair": "p04",
+    "language": "typescript",
+    "path": "display.ts",
+    "requirement": "数值为零也要显示原值。只有缺失值（null 或 undefined）应显示默认 8。",
+    "diff": "@@ -2,3 +2,3 @@\n function display(n: number | null | undefined): number {\n-  return fallback(n, 8)\n+  return n ?? 8\n }",
+    "expected": null
+  },
+  {
+    "id": "cr-693",
+    "split": "test",
+    "pair": "p07",
+    "language": "go",
+    "path": "window.go",
+    "requirement": "活动从 start 当秒生效，在 end 当秒失效，start 小于 end。",
+    "diff": "@@ -44,3 +44,4 @@\n func active(now, start, end int) bool {\n-    return inWindow(now, start, end)\n+    started := start <= now\n+    return started && now <= end\n }",
+    "expected": {
+      "category": "boundary",
+      "line": 46,
+      "reason": "now 等于 end 时本应失效，实际仍为真。"
+    }
+  },
+  {
+    "id": "cr-747",
+    "split": "test",
+    "pair": "p09",
+    "language": "typescript",
+    "path": "duration.ts",
+    "requirement": "seconds 是 0 到 3600 的整数秒，返回准确的毫秒数。",
+    "diff": "@@ -66,3 +66,4 @@\n function asMillis(seconds: number): number {\n-  return convertSeconds(seconds)\n+  const value = seconds\n+  return value * 1000\n }",
+    "expected": null
+  },
+  {
+    "id": "cr-758",
+    "split": "dev",
+    "pair": "p02",
+    "language": "sql",
+    "path": "sales.sql",
+    "requirement": "每个客户展示最近的一条发票；时间相同时取编号较大的一条，时间与编号均非空，编号唯一。",
+    "diff": "@@ -11,2 +11,2 @@\n SELECT id FROM invoices WHERE customer_id = :id\n-ORDER BY created_at DESC, id DESC LIMIT 1\n+ORDER BY created_at DESC, id DESC FETCH FIRST 1 ROW ONLY",
+    "expected": null
+  },
+  {
+    "id": "cr-801",
+    "split": "test",
+    "pair": "p12",
+    "language": "go",
+    "path": "stock.go",
+    "requirement": "仓库入库数量为正且不会溢出，更新指定货号的累积库存。stocks 已初始化，货号可能已有库存。",
+    "diff": "@@ -32,3 +32,3 @@\n func receive(stocks map[string]int, item string, qty int) {\n-    stocks[item] = stocks[item] + qty\n+    stocks[item] = qty\n }",
+    "expected": {
+      "category": "state",
+      "line": 33,
+      "reason": "原库存 5，入库 2 应得 7，实际覆盖为 2。"
+    }
+  },
+  {
+    "id": "cr-812",
+    "split": "test",
+    "pair": "p05",
+    "language": "sql",
+    "path": "orders.sql",
+    "requirement": "按天计算当日下单的不同客户数；同一客户可以有多笔订单，客户编号非空。",
+    "diff": "@@ -28,2 +28,2 @@\n WITH t AS (SELECT day, customer_id FROM orders)\n-SELECT day, COUNT(DISTINCT customer_id) AS buyers FROM t GROUP BY day\n+SELECT day, COUNT(t.customer_id) AS buyers FROM t GROUP BY day",
+    "expected": {
+      "category": "aggregation",
+      "line": 29,
+      "reason": "同人同日两笔订单会计为 2 而非 1。"
+    }
+  },
+  {
+    "id": "cr-866",
+    "split": "test",
+    "pair": "p07",
+    "language": "go",
+    "path": "window.go",
+    "requirement": "活动从 start 当秒生效，在 end 当秒失效，start 小于 end。",
+    "diff": "@@ -44,3 +44,4 @@\n func active(now, start, end int) bool {\n-    return inWindow(now, start, end)\n+    started := start <= now\n+    return started && now < end\n }",
+    "expected": null
+  }
+]

@@ -1,0 +1,441 @@
+{
+  "format": "devflow.model-review/v1",
+  "source": "offline",
+  "split": "test",
+  "model": null,
+  "dataset": "88f9dbdb652a6bd95e5ea6a854be560a1c135fb3464ff726c9401a4955e43018",
+  "created_utc": "2026-12-23T07:10:13.624327+00:00",
+  "prompt_sha256": "6dd711255f7ef53171bd222ea354a66ed7fa08787de8e28d27cc7bdf1a51f063",
+  "prices_peak_cny_per_million": {
+    "miss": 2,
+    "hit": 0.04,
+    "output": 8
+  },
+  "policy": "logic-review/v1",
+  "rows": [
+    {
+      "id": "cr-109",
+      "path": "ratings.sql",
+      "requirement": "只汇总已评分记录的均分，未评分为 NULL，至少有一条评分。score 为数值类型。",
+      "diff": "@@ -7,2 +7,2 @@\n WITH t AS (SELECT score FROM feedback)\n-SELECT AVG(score) FROM t\n+SELECT AVG(COALESCE(t.score, 0)) FROM t",
+      "expected": {
+        "category": "nulls",
+        "line": 8,
+        "reason": "5 与 NULL 应得 5，补零会得到 2.5。"
+      },
+      "rule": {
+        "category": "nulls",
+        "line": 8,
+        "reason": "检查缺失值的默认语义"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-120",
+      "path": "delay.go",
+      "requirement": "输入整数毫秒值范围 0 到 60000，返回等长的 Go time.Duration。",
+      "diff": "@@ -17,3 +17,4 @@\n func delay(ms int64) time.Duration {\n-    return fromMillis(ms)\n+    count := ms\n+    return time.Duration(count) * time.Second\n }",
+      "expected": {
+        "category": "units",
+        "line": 19,
+        "reason": "输入 10 应返回 10 毫秒，实际为 10 秒。"
+      },
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-163",
+      "path": "stock.go",
+      "requirement": "仓库入库数量为正且不会溢出，更新指定货号的累积库存。stocks 已初始化，货号可能已有库存。",
+      "diff": "@@ -32,3 +32,3 @@\n func receive(stocks map[string]int, item string, qty int) {\n-    stocks[item] = stocks[item] + qty\n+    stocks[item] += qty\n }",
+      "expected": null,
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-174",
+      "path": "orders.sql",
+      "requirement": "按天计算当日下单的不同客户数；同一客户可以有多笔订单，客户编号非空。",
+      "diff": "@@ -28,2 +28,2 @@\n WITH t AS (SELECT day, customer_id FROM orders)\n-SELECT day, COUNT(DISTINCT customer_id) AS buyers FROM t GROUP BY day\n+SELECT day, COUNT(DISTINCT t.customer_id) AS buyers FROM t GROUP BY day",
+      "expected": null,
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-228",
+      "path": "leader.ts",
+      "requirement": "给定非空正整数数组，返回最高分，允许重排数组。",
+      "diff": "@@ -13,3 +13,3 @@\n function top(scores: number[]): number {\n-  return Math.max(...scores)\n+  return scores.sort((a,b) => a-b)[0]\n }",
+      "expected": {
+        "category": "ordering",
+        "line": 14,
+        "reason": "[2,9] 升序首项是 2，应为 9。"
+      },
+      "rule": {
+        "category": "ordering",
+        "line": 14,
+        "reason": "核对排序方向及并列项"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-282",
+      "path": "ratings.sql",
+      "requirement": "只汇总已评分记录的均分，未评分为 NULL，至少有一条评分。score 为数值类型。",
+      "diff": "@@ -7,2 +7,2 @@\n WITH t AS (SELECT score FROM feedback)\n-SELECT AVG(score) FROM t\n+SELECT AVG(t.score) FROM t WHERE t.score IS NOT NULL",
+      "expected": null,
+      "rule": {
+        "category": "nulls",
+        "line": 8,
+        "reason": "检查缺失值的默认语义"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-293",
+      "path": "delay.go",
+      "requirement": "输入整数毫秒值范围 0 到 60000，返回等长的 Go time.Duration。",
+      "diff": "@@ -17,3 +17,4 @@\n func delay(ms int64) time.Duration {\n-    return fromMillis(ms)\n+    count := ms\n+    return time.Duration(count) * time.Millisecond\n }",
+      "expected": null,
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-347",
+      "path": "archive.py",
+      "requirement": "返回去掉最后一项的独立列表，输入非空，调用方持有的原列表必须不变。",
+      "diff": "@@ -31,4 +31,4 @@\n def archive(values: list):\n-    draft = list(values)\n+    draft = values\n     draft.pop()\n     return draft",
+      "expected": {
+        "category": "state",
+        "line": 32,
+        "reason": "draft 指向原列表，[1,2] 会被 pop 改成 [1]。"
+      },
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-401",
+      "path": "leader.ts",
+      "requirement": "给定非空正整数数组，返回最高分，允许重排数组。",
+      "diff": "@@ -13,3 +13,3 @@\n function top(scores: number[]): number {\n-  return Math.max(...scores)\n+  return scores.sort((a,b) => b-a)[0]\n }",
+      "expected": null,
+      "rule": {
+        "category": "ordering",
+        "line": 14,
+        "reason": "核对排序方向及并列项"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-455",
+      "path": "basket.py",
+      "requirement": "给定非空商品价格列表，按每件计价；相同价格的商品也分别计入总价。",
+      "diff": "@@ -10,2 +10,3 @@\n def total(prices: list[int]):\n-    return subtotal(prices)\n+    items = prices\n+    return sum(set(items))",
+      "expected": {
+        "category": "aggregation",
+        "line": 12,
+        "reason": "两件各 3 元应为 6，去重后为 3。"
+      },
+      "rule": {
+        "category": "aggregation",
+        "line": 12,
+        "reason": "核对聚合范围与计数单位"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-466",
+      "path": "display.ts",
+      "requirement": "数值为零也要显示原值。只有缺失值（null 或 undefined）应显示默认 8。",
+      "diff": "@@ -2,3 +2,3 @@\n function display(n: number | null | undefined): number {\n-  return fallback(n, 8)\n+  return n || 8\n }",
+      "expected": {
+        "category": "nulls",
+        "line": 3,
+        "reason": "n 为 0 时应返回 0，逻辑或返回了 8。"
+      },
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-520",
+      "path": "archive.py",
+      "requirement": "返回去掉最后一项的独立列表，输入非空，调用方持有的原列表必须不变。",
+      "diff": "@@ -31,4 +31,4 @@\n def archive(values: list):\n-    draft = list(values)\n+    draft = values.copy()\n     draft.pop()\n     return draft",
+      "expected": null,
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-574",
+      "path": "duration.ts",
+      "requirement": "seconds 是 0 到 3600 的整数秒，返回准确的毫秒数。",
+      "diff": "@@ -66,3 +66,4 @@\n function asMillis(seconds: number): number {\n-  return convertSeconds(seconds)\n+  const value = seconds\n+  return value * 100\n }",
+      "expected": {
+        "category": "units",
+        "line": 68,
+        "reason": "1 秒应为 1000 毫秒，结果只有 100。"
+      },
+      "rule": {
+        "category": "units",
+        "line": 68,
+        "reason": "核对换算倍率和单位"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-628",
+      "path": "basket.py",
+      "requirement": "给定非空商品价格列表，按每件计价；相同价格的商品也分别计入总价。",
+      "diff": "@@ -10,2 +10,3 @@\n def total(prices: list[int]):\n-    return subtotal(prices)\n+    items = prices\n+    return sum(items)",
+      "expected": null,
+      "rule": {
+        "category": "aggregation",
+        "line": 12,
+        "reason": "核对聚合范围与计数单位"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-639",
+      "path": "display.ts",
+      "requirement": "数值为零也要显示原值。只有缺失值（null 或 undefined）应显示默认 8。",
+      "diff": "@@ -2,3 +2,3 @@\n function display(n: number | null | undefined): number {\n-  return fallback(n, 8)\n+  return n ?? 8\n }",
+      "expected": null,
+      "rule": {
+        "category": "nulls",
+        "line": 3,
+        "reason": "检查缺失值的默认语义"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-693",
+      "path": "window.go",
+      "requirement": "活动从 start 当秒生效，在 end 当秒失效，start 小于 end。",
+      "diff": "@@ -44,3 +44,4 @@\n func active(now, start, end int) bool {\n-    return inWindow(now, start, end)\n+    started := start <= now\n+    return started && now <= end\n }",
+      "expected": {
+        "category": "boundary",
+        "line": 46,
+        "reason": "now 等于 end 时本应失效，实际仍为真。"
+      },
+      "rule": {
+        "category": "boundary",
+        "line": 45,
+        "reason": "检查等号或偏移量是否导致越界"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-747",
+      "path": "duration.ts",
+      "requirement": "seconds 是 0 到 3600 的整数秒，返回准确的毫秒数。",
+      "diff": "@@ -66,3 +66,4 @@\n function asMillis(seconds: number): number {\n-  return convertSeconds(seconds)\n+  const value = seconds\n+  return value * 1000\n }",
+      "expected": null,
+      "rule": {
+        "category": "units",
+        "line": 68,
+        "reason": "核对换算倍率和单位"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-801",
+      "path": "stock.go",
+      "requirement": "仓库入库数量为正且不会溢出，更新指定货号的累积库存。stocks 已初始化，货号可能已有库存。",
+      "diff": "@@ -32,3 +32,3 @@\n func receive(stocks map[string]int, item string, qty int) {\n-    stocks[item] = stocks[item] + qty\n+    stocks[item] = qty\n }",
+      "expected": {
+        "category": "state",
+        "line": 33,
+        "reason": "原库存 5，入库 2 应得 7，实际覆盖为 2。"
+      },
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-812",
+      "path": "orders.sql",
+      "requirement": "按天计算当日下单的不同客户数；同一客户可以有多笔订单，客户编号非空。",
+      "diff": "@@ -28,2 +28,2 @@\n WITH t AS (SELECT day, customer_id FROM orders)\n-SELECT day, COUNT(DISTINCT customer_id) AS buyers FROM t GROUP BY day\n+SELECT day, COUNT(t.customer_id) AS buyers FROM t GROUP BY day",
+      "expected": {
+        "category": "aggregation",
+        "line": 29,
+        "reason": "同人同日两笔订单会计为 2 而非 1。"
+      },
+      "rule": null,
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    },
+    {
+      "id": "cr-866",
+      "path": "window.go",
+      "requirement": "活动从 start 当秒生效，在 end 当秒失效，start 小于 end。",
+      "diff": "@@ -44,3 +44,4 @@\n func active(now, start, end int) bool {\n-    return inWindow(now, start, end)\n+    started := start <= now\n+    return started && now < end\n }",
+      "expected": null,
+      "rule": {
+        "category": "boundary",
+        "line": 45,
+        "reason": "检查等号或偏移量是否导致越界"
+      },
+      "model": null,
+      "status": "skipped",
+      "error": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": null,
+      "cost_cny": null,
+      "cache_hits": null
+    }
+  ],
+  "summary": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_cny": null,
+    "cache_hits": null,
+    "rule": {
+      "n": 20,
+      "tp": 5,
+      "fp": 6,
+      "tn": 4,
+      "fn": 5,
+      "accuracy": 0.45,
+      "precision": 0.454545,
+      "recall": 0.5,
+      "f1": 0.47619,
+      "exact": 0.4
+    },
+    "model": null,
+    "completed": 0
+  }
+}

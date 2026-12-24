@@ -1,0 +1,139 @@
+.mlab {
+  background: #f5f7fb;
+  min-height: 100dvh;
+  color: #152340;
+}
+.mlab .rvbody {
+  max-width: 1110px;
+  margin: auto;
+  padding: 28px 22px 60px;
+}
+.mlab h1 {
+  margin: 8px 0;
+  font-size: 27px;
+}
+.mlab small {
+  font:
+    12px/1.7 Consolas,
+    monospace;
+  color: #56668a;
+}
+.mlab p {
+  color: #52617a;
+  line-height: 1.8;
+}
+.mtable,
+.mlist,
+.mcase {
+  border: 1px solid #dfe5f1;
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+}
+.mtable {
+  margin: 22px 0 10px;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
+.mtable > div {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  padding: 13px 20px;
+  min-width: 595px;
+}
+.mtable > div:first-child {
+  background: #e9eef9;
+  font-size: 13px;
+  color: #505f7d;
+}
+.mtable > div:last-child {
+  border-top: 1px solid #e9eef9;
+  color: #126657;
+  font-weight: 650;
+}
+.mtools {
+  display: flex;
+  justify-content: space-between;
+  margin: 26px 0 12px;
+}
+.mtools button {
+  color: #3158c4;
+  font-weight: 600;
+}
+.mgrid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.mlist {
+  max-height: 456px;
+  overflow: auto;
+}
+.mlist button {
+  display: flex;
+  gap: 2px;
+  align-items: start;
+  flex-direction: column;
+  width: 100%;
+  padding: 13px 18px;
+  text-align: left;
+}
+.mlist button[aria-pressed='true'] {
+  background: #e9eeff;
+  color: #2946bc;
+  box-shadow: inset 3px 0 #465ce0;
+}
+.mlist button:hover {
+  background: #f1f5fe;
+}
+.mcase {
+  padding: 21px;
+  width: 100%;
+}
+.mcase pre {
+  background: #18253b;
+  color: #e4ebfc;
+  padding: 15px;
+  border-radius: 9px;
+  overflow: auto;
+  line-height: 1.65;
+}
+.mcase > div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid #ecf0f9;
+}
+.mcase small {
+  display: block;
+  margin-top: 12px;
+}
+.madd {
+  color: #81e8bc;
+}
+.mdel {
+  color: #ffb6b6;
+}
+@media (max-width: 680px) {
+  .mgrid {
+    display: block;
+  }
+  .mlist {
+    display: flex;
+    margin-bottom: 12px;
+  }
+  .mlist button {
+    width: auto;
+    min-width: 149px;
+  }
+  .mcase > div {
+    display: block;
+  }
+  .mlab .rvbody {
+    padding: 20px 14px;
+  }
+  .mcase {
+    padding: 14px;
+  }
+}

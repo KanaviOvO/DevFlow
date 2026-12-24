@@ -1,0 +1,5 @@
+Command (repository root): py -3 -B docs/bootcamp/check_materials.py
+Exit: 0
+Output:
+lessons=6 questions=64 complete_answer_ids=64 mock_tracks=2 checked_local_links=159 source_excerpts=15
+PASS: links, lesson excerpts, question/answer structure, report consistency

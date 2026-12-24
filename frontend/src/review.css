@@ -1,0 +1,272 @@
+.rv input[hidden] {
+  display: none;
+}
+.rv .rvfiles code {
+  background: transparent;
+}
+.rv {
+  min-height: 100dvh;
+  background: #f6f8fc;
+  color: #1c263e;
+}
+.rvbar,
+.rvhead,
+.rvstats,
+.rvactions,
+.rvfiles > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rvbar,
+.rvhead {
+  justify-content: space-between;
+}
+.rvbar {
+  padding: 18px max(calc((100% - 1120px) / 2), 24px);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.rvbar button {
+  font-weight: 650;
+}
+.rvbar span,
+.rv p,
+.rvstats span {
+  color: #62728c;
+  font-size: 13px;
+}
+.rvbody {
+  width: min(1120px, calc(100% - 48px));
+  margin: auto;
+  padding: 32px 0 46px;
+}
+.rvhead {
+  margin-bottom: 24px;
+}
+.rv h1 {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+  line-height: 1.6;
+}
+.rv h2 {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.rvbtn {
+  padding: 8px 14px;
+  border: 1px solid #dbe0eb;
+  background: white;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rvbtn.rvmain,
+.rvbtn[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.rvbtn:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--light);
+}
+.rvstats,
+.rvguide,
+.rvlist,
+.rvdetail {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.rvguide {
+  padding: clamp(22px, 4vw, 56px);
+  max-width: 860px;
+  margin: 6vh auto;
+}
+.rvguide svg {
+  color: var(--blue);
+}
+.rvguide h2 {
+  margin: 18px 0 8px;
+  font-size: 23px;
+}
+.rvguide p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.rvguide pre {
+  background: #17213a;
+  color: #eff5ff;
+  padding: 18px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+  margin: 22px 0;
+}
+.rvstats {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.rvstats > code {
+  background: #eef1ff;
+  color: #3a47ab;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.rvstats > span {
+  margin-left: auto;
+}
+.rvplus {
+  color: #07785a;
+}
+.rvminus {
+  color: #bd374b;
+}
+.rvgrid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.rvlist {
+  padding: 10px;
+}
+.rvlist > div {
+  padding: 10px 10px 16px;
+}
+.rvlist progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--blue);
+}
+.rvlist button {
+  padding: 12px 10px;
+  width: 100%;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 24px 1fr 14px;
+  gap: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+.rvlist button:hover,
+.rvlist button[aria-pressed='true'] {
+  background: var(--light);
+}
+.rvlist small {
+  font-weight: 400;
+  display: block;
+  margin-top: 4px;
+  color: #566580;
+}
+.rvstate {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 24px;
+  color: #4054a0;
+  background: #e2e8fa;
+  font-size: 12px;
+}
+.rvstate.checked {
+  background: #d9f4ec;
+  color: #0e7657;
+}
+.rvstate.followup {
+  background: #fef1d8;
+  color: #995420;
+}
+.rvdetail {
+  padding: 24px;
+  min-width: 0;
+}
+.rvdetail p {
+  padding-top: 6px;
+}
+.rv input,
+.rv textarea {
+  display: block;
+  font: inherit;
+  background: #fbfcff;
+  width: 100%;
+  border: 1px solid #d9dfed;
+  border-radius: 9px;
+  padding: 9px 12px;
+  resize: vertical;
+  margin: 8px 0 14px;
+}
+.rv input[type='search'] {
+  margin-top: 20px;
+}
+.rvfiles {
+  max-height: 285px;
+  overflow: auto;
+}
+.rvfiles > div {
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f6;
+  font-size: 13px;
+}
+.rvfiles code {
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.rvfiles span {
+  white-space: nowrap;
+}
+.rv label {
+  display: block;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.rv .rvfoot {
+  margin-top: 18px;
+  line-height: 1.9;
+}
+.rv [role='alert'] {
+  padding: 14px;
+  background: #fff2f3;
+  color: #a41d35;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) {
+  .rvbar {
+    padding: 15px;
+  }
+  .rvbar span {
+    font-size: 11px;
+  }
+  .rvbody {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+  .rvgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvstats,
+  .rvdetail {
+    padding: 16px;
+  }
+  .rvstats > span {
+    margin-left: 0;
+  }
+  .rvlist button {
+    padding: 8px;
+  }
+  .rvactions {
+    gap: 6px;
+  }
+  .rvbtn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .rv .rvfiles > div {
+    gap: 7px;
+  }
+}

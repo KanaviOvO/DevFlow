@@ -1,0 +1,111 @@
+{
+  "result": "PASS",
+  "plan_target": {
+    "repo_id": "b8a4dac9-3ac8-45d4-a1b6-d3cd6f41e637",
+    "pr_number": 42,
+    "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "merge_sha": null,
+    "run_number": 901,
+    "tested_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "run_attempt": null,
+    "gap": null
+  },
+  "stale_confirmation_http": 409,
+  "old_draft_state": "stale",
+  "old_draft_id": "00ae677f-d960-4d4e-a073-cf9151555be1",
+  "provider": "offline deterministic; GitHub adapters are fixtures",
+  "background_git_checkout": "disabled",
+  "external_posts": 0,
+  "mock_post_calls": 1,
+  "second_confirmation_http": 400,
+  "repo_id": "b8a4dac9-3ac8-45d4-a1b6-d3cd6f41e637",
+  "target_pr": 42,
+  "target_id": "02905009-8b6e-419a-afe5-cef886fd63a7",
+  "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "synced": {
+    "issues": 1,
+    "pull_requests": 2,
+    "workflow_runs": 1
+  },
+  "conversation_id": "26bc98c1-753f-4337-847b-b73216679ff1",
+  "workflow_run_id": "c06062d7-7abc-44ee-a5a5-8fc5b80c84e8",
+  "draft_id": "d7d57a28-b2da-40e0-8de8-80eff06a717f",
+  "draft_metadata": {
+    "workflow_run_id": "c06062d7-7abc-44ee-a5a5-8fc5b80c84e8",
+    "conversation_id": "26bc98c1-753f-4337-847b-b73216679ff1",
+    "pr_number": 42,
+    "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "audit_id": "cd2442a1-060f-41c2-80c7-33651db41c73",
+  "state": "executed",
+  "report_sha256": "709421f317fdb58a91879ca864cda0a47f175225c80c0e63c1630214fc5ed576",
+  "metrics": {
+    "duration_ms": 9,
+    "task_count": 5,
+    "plan_task_count": 5,
+    "execution_rounds": 2,
+    "replan_count": 1,
+    "success_count": 5,
+    "error_count": 0,
+    "skipped_count": 0,
+    "observer_findings": 6
+  },
+  "tasks": [
+    {
+      "id": "a2377881-97a9-417b-b0b8-b466aaee1fcf",
+      "task_id": "ci_debug",
+      "agent_name": "ci_debug_agent",
+      "task_type": "ci_debug",
+      "status": "success",
+      "summary": "CI rounding: test, merge blocking=True.",
+      "error": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "a9c8b4b8-0a5c-46e7-a6c2-fca84d0d6484",
+      "task_id": "issue_analysis",
+      "agent_name": "issue_analyst_agent",
+      "task_type": "issue_analysis",
+      "status": "success",
+      "summary": "Issue #7: 等待澄清 / P2 / owner 待分配.",
+      "error": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "41206193-40ae-4aa5-af8d-46d0b7a1d4a6",
+      "task_id": "pr_review",
+      "agent_name": "pr_review_agent",
+      "task_type": "pr_review",
+      "status": "success",
+      "summary": "PR #42: 暂缓 with 1 risk points.",
+      "error": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "2b125556-d6ed-49fd-bf96-11c427119cb3",
+      "task_id": "rag_search",
+      "agent_name": "rag_context_agent",
+      "task_type": "rag_search",
+      "status": "success",
+      "summary": "Retrieved 0 related historical records.",
+      "error": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "be388e2c-08f4-4b7c-8752-a13d0c24350c",
+      "task_id": "repo_health",
+      "agent_name": "repo_health_agent",
+      "task_type": "repo_health",
+      "status": "success",
+      "summary": "fixture/orders: 1 open issues, 2 open PRs, 1 failed CI runs.",
+      "error": null,
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "timestamp": "2026-12-02T19:04:07.798797+00:00"
+}

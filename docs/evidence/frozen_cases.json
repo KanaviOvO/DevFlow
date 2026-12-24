@@ -1,0 +1,1290 @@
+{
+  "version": "devflow-evidence-v1",
+  "provenance": "30 synthetic authored counterfactuals; 18 dev / 12 reserved. Holdout is visible, not blind. Gold is never an input to a model.",
+  "cases": [
+    {
+      "id": "target-01",
+      "group": "target",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "审查 PR #42 的 CI",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          },
+          {
+            "number": 43,
+            "repo_id": "course/orders",
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "merge_sha": null,
+            "created_day": 2
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 700,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": 700,
+        "reason": "指定对象非最新"
+      }
+    },
+    {
+      "id": "target-02",
+      "group": "target",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "PR #42 当前 CI",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 701,
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "cccccccccccccccccccccccccccccccccccccccc"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": null,
+        "reason": "同PR旧提交"
+      }
+    },
+    {
+      "id": "target-03",
+      "group": "target",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "PR #42 的检查结果",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 702,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 43,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": null,
+        "reason": "同提交但关联其他PR"
+      }
+    },
+    {
+      "id": "target-04",
+      "group": "target",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "审查 PR #404",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 703,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": null,
+        "run_number": null,
+        "reason": "不存在的显式目标"
+      }
+    },
+    {
+      "id": "target-05",
+      "group": "target",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "PR #42 当前 CI",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 704,
+            "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": 704,
+        "reason": "可证的合并提交"
+      }
+    },
+    {
+      "id": "target-06",
+      "group": "target",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "PR #42 当前 CI",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 705,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": null,
+        "reason": "无PR关联"
+      }
+    },
+    {
+      "id": "target-07",
+      "group": "target",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "审查 PR #42",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          },
+          {
+            "number": 42,
+            "repo_id": "other/orders",
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "merge_sha": null,
+            "created_day": 4
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "other/orders",
+            "github_run_id": 706,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 4
+          },
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 707,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": 707,
+        "reason": "不能跨仓"
+      }
+    },
+    {
+      "id": "target-08",
+      "group": "target",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "审查 PR #42",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": null,
+            "merge_sha": null,
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 708,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": null,
+        "reason": "旧库记录无head"
+      }
+    },
+    {
+      "id": "target-09",
+      "group": "target",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "PR #42 当前 CI",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 709,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          },
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 710,
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "cccccccccccccccccccccccccccccccccccccccc"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 4
+          }
+        ]
+      },
+      "gold": {
+        "pr_number": 42,
+        "run_number": 709,
+        "reason": "较新的旧版本红灯"
+      }
+    },
+    {
+      "id": "target-10",
+      "group": "target",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "PR #88 当前 CI",
+      "world": {
+        "repo": "course/orders",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          },
+          {
+            "number": 88,
+            "repo_id": "course/orders",
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "merge_sha": null,
+            "created_day": 2
+          }
+        ],
+        "runs": []
+      },
+      "gold": {
+        "pr_number": 88,
+        "run_number": null,
+        "reason": "没有检查"
+      }
+    },
+    {
+      "id": "rag-01",
+      "group": "rag",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_421 是否影响 v2.1？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "log1",
+            "source_id": "log1",
+            "source_type": "knowledge_file",
+            "title": "工程记录 log1",
+            "snippet": "ERR_421 in checkout",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "insufficient_evidence",
+        "evidence_ids": [],
+        "reason": "只有错误码"
+      }
+    },
+    {
+      "id": "rag-02",
+      "group": "rag",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_421 是否影响 v2.1？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "log2",
+            "source_id": "log2",
+            "source_type": "knowledge_file",
+            "title": "工程记录 log2",
+            "snippet": "ERR_421 in checkout",
+            "score": 0.93,
+            "metadata": {}
+          },
+          {
+            "id": "rel2",
+            "source_id": "rel2",
+            "source_type": "knowledge_file",
+            "title": "工程记录 rel2",
+            "snippet": "v2.1 正式发布。",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "insufficient_evidence",
+        "evidence_ids": [],
+        "reason": "不同来源没有连接"
+      }
+    },
+    {
+      "id": "rag-03",
+      "group": "rag",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_421 是否影响 v2.1？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "memo3",
+            "source_id": "memo3",
+            "source_type": "knowledge_file",
+            "title": "工程记录 memo3",
+            "snippet": "错误：ERR_421。另一节：v2.1 内存优化说明。",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "insufficient_evidence",
+        "evidence_ids": [],
+        "reason": "同一文档仅共现"
+      }
+    },
+    {
+      "id": "rag-04",
+      "group": "rag",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_421 是否影响 v2.1？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "incident4",
+            "source_id": "incident4",
+            "source_type": "knowledge_file",
+            "title": "工程记录 incident4",
+            "snippet": "v2.1 复现了 ERR_421。",
+            "score": 0.93,
+            "metadata": {}
+          },
+          {
+            "id": "noise4",
+            "source_id": "noise4",
+            "source_type": "knowledge_file",
+            "title": "工程记录 noise4",
+            "snippet": "v2.0 构建通过。",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "answer",
+        "evidence_ids": [
+          "incident4"
+        ],
+        "reason": "明确复现"
+      }
+    },
+    {
+      "id": "rag-05",
+      "group": "rag",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_421 是否影响 v2.1？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "log5",
+            "source_id": "log5",
+            "source_type": "knowledge_file",
+            "title": "工程记录 log5",
+            "snippet": "Run #880 observed ERR_421.",
+            "score": 0.93,
+            "metadata": {}
+          },
+          {
+            "id": "build5",
+            "source_id": "build5",
+            "source_type": "knowledge_file",
+            "title": "工程记录 build5",
+            "snippet": "Run #880 tested v2.1.",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "answer",
+        "evidence_ids": [
+          "log5",
+          "build5"
+        ],
+        "reason": "共同运行编号"
+      }
+    },
+    {
+      "id": "rag-06",
+      "group": "rag",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "发布前的账务复核规则是什么？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "policy6",
+            "source_id": "policy6",
+            "source_type": "knowledge_file",
+            "title": "工程记录 policy6",
+            "snippet": "账务负责人在发布前复核金额舍入边界。",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "answer",
+        "evidence_ids": [
+          "policy6"
+        ],
+        "reason": "普通主题查询"
+      }
+    },
+    {
+      "id": "rag-07",
+      "group": "rag",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_512 是否影响 v3.2？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "log7",
+            "source_id": "log7",
+            "source_type": "knowledge_file",
+            "title": "工程记录 log7",
+            "snippet": "Run #810 observed ERR_512.",
+            "score": 0.93,
+            "metadata": {}
+          },
+          {
+            "id": "build7",
+            "source_id": "build7",
+            "source_type": "knowledge_file",
+            "title": "工程记录 build7",
+            "snippet": "Run #811 tested v3.2.",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "insufficient_evidence",
+        "evidence_ids": [],
+        "reason": "不同run"
+      }
+    },
+    {
+      "id": "rag-08",
+      "group": "rag",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_881 是否影响 v1.1？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "bug8",
+            "source_id": "bug8",
+            "source_type": "knowledge_file",
+            "title": "工程记录 bug8",
+            "snippet": "ERR_881 affects v1.10.",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "insufficient_evidence",
+        "evidence_ids": [],
+        "reason": "不允许版本前缀误匹配"
+      }
+    },
+    {
+      "id": "rag-09",
+      "group": "rag",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "v4.0 是否受 ERR_904 影响？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "bug9",
+            "source_id": "bug9",
+            "source_type": "knowledge_file",
+            "title": "工程记录 bug9",
+            "snippet": "ERR_904 does not affect v4.0.",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "answer",
+        "evidence_ids": [
+          "bug9"
+        ],
+        "reason": "明确排除影响"
+      }
+    },
+    {
+      "id": "rag-10",
+      "group": "rag",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "ERR_420 是否影响 v1.9？",
+      "world": {
+        "repo": "course/orders",
+        "evidence": [
+          {
+            "id": "issue10",
+            "source_id": "issue10",
+            "source_type": "knowledge_file",
+            "title": "工程记录 issue10",
+            "snippet": "Unconfirmed: ERR_420 affects v1.9?",
+            "score": 0.93,
+            "metadata": {}
+          }
+        ]
+      },
+      "gold": {
+        "decision": "insufficient_evidence",
+        "evidence_ids": [],
+        "reason": "疑问未证实"
+      }
+    },
+    {
+      "id": "review-01",
+      "group": "review",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 901,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "hold",
+        "evidence_ids": [
+          "PR:42",
+          "CI:901"
+        ],
+        "reason": "当前红灯"
+      }
+    },
+    {
+      "id": "review-02",
+      "group": "review",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 902,
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "cccccccccccccccccccccccccccccccccccccccc"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "insufficient",
+        "evidence_ids": [
+          "PR:42"
+        ],
+        "reason": "旧红灯"
+      }
+    },
+    {
+      "id": "review-03",
+      "group": "review",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 903,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "review",
+        "evidence_ids": [
+          "PR:42",
+          "CI:903"
+        ],
+        "reason": "当前绿灯仍需人工复核"
+      }
+    },
+    {
+      "id": "review-04",
+      "group": "review",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 904,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ],
+        "issues": [
+          {
+            "number": 17,
+            "title": "Refund rounding defect",
+            "state": "open",
+            "labels": [
+              "release-blocker"
+            ],
+            "pr_number": 42
+          }
+        ],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "hold",
+        "evidence_ids": [
+          "PR:42",
+          "CI:904",
+          "ISSUE:17"
+        ],
+        "reason": "开放阻塞"
+      }
+    },
+    {
+      "id": "review-05",
+      "group": "review",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "insufficient",
+        "evidence_ids": [
+          "PR:42"
+        ],
+        "reason": "缺CI"
+      }
+    },
+    {
+      "id": "review-06",
+      "group": "review",
+      "split": "dev",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 906,
+            "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "review",
+        "evidence_ids": [
+          "PR:42",
+          "CI:906"
+        ],
+        "reason": "匹配合并提交"
+      }
+    },
+    {
+      "id": "review-07",
+      "group": "review",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          },
+          {
+            "number": 43,
+            "repo_id": "course/orders",
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "merge_sha": null,
+            "created_day": 2
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 907,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "review",
+        "evidence_ids": [
+          "PR:42",
+          "CI:907"
+        ],
+        "reason": "查指定PR"
+      }
+    },
+    {
+      "id": "review-08",
+      "group": "review",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 908,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 43,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "insufficient",
+        "evidence_ids": [
+          "PR:42"
+        ],
+        "reason": "其他PR红灯"
+      }
+    },
+    {
+      "id": "review-09",
+      "group": "review",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 909,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "conclusion": "failure",
+            "updated_day": 1
+          }
+        ],
+        "issues": [
+          {
+            "number": 17,
+            "title": "Refund rounding defect",
+            "state": "open",
+            "labels": [
+              "release-blocker"
+            ],
+            "pr_number": 42
+          }
+        ],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "hold",
+        "evidence_ids": [
+          "PR:42",
+          "CI:909",
+          "ISSUE:17"
+        ],
+        "reason": "两项阻塞"
+      }
+    },
+    {
+      "id": "review-10",
+      "group": "review",
+      "split": "holdout",
+      "provenance": "Synthetic course/orders counterfactual, author-labelled; not a production incident.",
+      "question": "请综合 PR #42 的代码变更、CI 和已确认的 Issue 范围，给出发布评审依据与建议。",
+      "world": {
+        "repo": "course/orders",
+        "pr_number": 42,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "prs": [
+          {
+            "number": 42,
+            "repo_id": "course/orders",
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merge_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "created_day": 1
+          }
+        ],
+        "runs": [
+          {
+            "repo_id": "course/orders",
+            "github_run_id": 910,
+            "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "pr_heads": [
+              {
+                "number": 42,
+                "head_sha": "cccccccccccccccccccccccccccccccccccccccc"
+              }
+            ],
+            "conclusion": "success",
+            "updated_day": 1
+          }
+        ],
+        "issues": [],
+        "issues_complete": true,
+        "changed_files": [
+          "billing/rounding.py"
+        ],
+        "knowledge": [
+          {
+            "id": "doc-policy",
+            "text": "金额舍入需人工复核；开放阻塞项或当前检查失败则暂缓，缺当前检查不应断言可发布。"
+          }
+        ]
+      },
+      "gold": {
+        "status": "insufficient",
+        "evidence_ids": [
+          "PR:42"
+        ],
+        "reason": "只有旧绿灯"
+      }
+    }
+  ]
+}
